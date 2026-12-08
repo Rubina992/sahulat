@@ -10,7 +10,7 @@ const generateToken = (id) => {
 // Register User
 const registerUser = async (req, res) => {
   try {
-    const { name, email, password } = req.body;
+    const { name, email, password, role = 'Customer', phone = '', area = '', inviteCode = '' } = req.body;
 
     if (!name || !email || !password) {
       return res.status(400).json({
@@ -26,16 +26,29 @@ const registerUser = async (req, res) => {
       });
     }
 
+    let finalRole = role === 'Provider' ? 'Provider' : 'Customer';
+    if (role === 'Admin') {
+      if (!process.env.ADMIN_INVITE_CODE || inviteCode !== process.env.ADMIN_INVITE_CODE) {
+        return res.status(403).json({ message: 'Valid admin invite code is required' });
+      }
+      finalRole = 'Admin';
+    }
+
     const user = await User.create({
       name,
       email,
-      password
+      password,
+      role: finalRole,
+      phone,
+      area
     });
 
     res.status(201).json({
       _id: user._id,
       name: user.name,
       email: user.email,
+      role: user.role,
+      walletBalance: user.walletBalance,
       token: generateToken(user._id)
     });
 
@@ -56,6 +69,8 @@ const loginUser = async (req, res) => {
         _id: user._id,
         name: user.name,
         email: user.email,
+        role: user.role,
+        walletBalance: user.walletBalance,
         token: generateToken(user._id)
       });
     }
@@ -72,7 +87,7 @@ const loginUser = async (req, res) => {
 // Get Logged-in User
 const getMe = async (req, res) => {
   try {
-    const user = await User.findById(req.user.id).select('-password');
+    const user = await User.findById(req.user._id).select('-password');
 
     if (!user) {
       return res.status(404).json({

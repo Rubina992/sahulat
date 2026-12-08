@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Sahulat",
-  description: "Share posts and connect with the Sahulat community",
+  description: "Sahulat everyday services marketplace",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
