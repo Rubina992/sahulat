@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "start": "npm --prefix client run start"
+  },
+  "dependencies": {
+    "helmet": "^8.3.0",
+    "morgan": "^1.12.1",
+    "multer-storage-cloudinary": "^4.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
