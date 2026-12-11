@@ -11,3 +11,5 @@
 **/next-env.d.ts
 client/AGENTS.md
 *.log
+.vercel
+.env*

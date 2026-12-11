@@ -63,6 +63,18 @@ npm run dev
 Open `http://localhost:3000`. To use a non-default API address, set
 `NEXT_PUBLIC_API_URL` in `client/.env.local`.
 
+## Deploy the backend and frontend
+
+1. In Render, create a Blueprint from this repository. Render reads `render.yaml`
+   and asks for `MONGO_URI`, `JWT_SECRET`, `CLIENT_URL`, and `ADMIN_INVITE_CODE`.
+   Set `CLIENT_URL` to the deployed Vercel frontend URL. Keep the other values
+   private; do not commit them to the repository.
+2. After Render deploys the service, copy its public URL (for example,
+   `https://sahulat-api.onrender.com`).
+3. In Vercel, add `NEXT_PUBLIC_API_URL` with that Render URL, without a trailing
+   slash, for each environment you deploy. Redeploy the frontend so the value is
+   included in the build.
+
 ## Features
 
 - User registration, login, and logout

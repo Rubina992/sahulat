@@ -169,7 +169,12 @@ router.post('/payments', protect, authorize('Customer'), async (req, res) => {
   if (!bookingId || !idempotencyKey) return res.status(400).json({ message: 'bookingId and idempotencyKey are required' });
 
   const existing = await Payment.findOne({ idempotencyKey });
-  if (existing) return res.json(existing);
+  if (existing) {
+    if (existing.customer.toString() !== req.user._id.toString()) {
+      return res.status(403).json({ message: 'Forbidden' });
+    }
+    return res.json(existing);
+  }
 
   const booking = await Booking.findById(bookingId);
   if (!booking) return res.status(404).json({ message: 'Booking not found' });
